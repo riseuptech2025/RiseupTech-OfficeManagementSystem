@@ -16,6 +16,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Cookies = lazy(() => import('./pages/Cookies'));
+const Ramanand = lazy(() => import('./pages/Ramanand')); 
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/cookies" element={<Cookies />} />
+            <Route path="/ramanand" element={<Ramanand />} />
           </Routes>
         </Suspense>
       </Layout>
