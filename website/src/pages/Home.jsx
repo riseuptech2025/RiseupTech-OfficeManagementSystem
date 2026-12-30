@@ -8,46 +8,42 @@ import ServiceCard from '../components/Common/ServiceCard';
 import TeamCard from '../components/Common/TeamCard';
 import TestimonialCard from '../components/Common/TestimonialCard';
 import BlogCard from '../components/Common/BlogCard';
-import LoadingSpinner from '../components/Common/LoadingSpinner';
-import heroImage from '../assets/hero-illustration.png';
+import heroImage from '../assets/hero-illustration.webp';
 
 const Home = () => {
   const [services, setServices] = useState([]);
   const [team, setTeam] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
   const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [servicesLoading, setServicesLoading] = useState(true);
   const [settings, setSettings] = useState({});
 
   useEffect(() => {
     fetchData();
   }, []);
 
-  const fetchData = async () => {
-    try {
-      const [servicesRes, teamRes, testimonialsRes, blogsRes, settingsRes] = await Promise.all([
-        websiteService.getServices({ isActive: true }),
-        websiteService.getTeam(),
-        websiteService.getTestimonials(),
-        websiteService.getBlogs({ status: 'published', limit: 3 }),
-        websiteService.getSettings(),
-      ]);
+  const fetchData = () => {
+    websiteService.getServices({ isActive: true })
+      .then((response) => setServices(response.data || []))
+      .catch((error) => console.error('Error fetching services:', error))
+      .finally(() => setServicesLoading(false));
 
-      setServices(servicesRes.data || []);
-      setTeam(teamRes.data || []);
-      setTestimonials(testimonialsRes.data || []);
-      setBlogs(blogsRes.data || []);
-      setSettings(settingsRes.data || {});
-    } catch (error) {
-      console.error('Error fetching home data:', error);
-    } finally {
-      setLoading(false);
-    }
+    websiteService.getTeam()
+      .then((response) => setTeam(response.data || []))
+      .catch((error) => console.error('Error fetching team:', error));
+
+    websiteService.getTestimonials()
+      .then((response) => setTestimonials(response.data || []))
+      .catch((error) => console.error('Error fetching testimonials:', error));
+
+    websiteService.getBlogs({ status: 'published', limit: 3 })
+      .then((response) => setBlogs(response.data || []))
+      .catch((error) => console.error('Error fetching blogs:', error));
+
+    websiteService.getSettings()
+      .then((response) => setSettings(response.data || {}))
+      .catch((error) => console.error('Error fetching settings:', error));
   };
-
-  if (loading) {
-    return <LoadingSpinner />;
-  }
 
   return (
     <>
@@ -88,7 +84,13 @@ const Home = () => {
             </p>
           </motion.div>
 
-          {services.length > 0 ? (
+          {servicesLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Loading services">
+              {[0, 1, 2].map((item) => (
+                <div key={item} className="h-56 rounded-xl bg-white/5 animate-pulse" />
+              ))}
+            </div>
+          ) : services.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {services.slice(0, 6).map((service, index) => (
                 <ServiceCard key={service._id} service={service} index={index} />

@@ -16,7 +16,7 @@ import {
   FaHeart
 } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi2';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo.webp';
 
 const Footer = () => {
   const [settings, setSettings] = useState({
@@ -30,8 +30,6 @@ const Footer = () => {
     instagram: '',
     youtube: '',
   });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -58,9 +56,6 @@ const Footer = () => {
       }
     } catch (error) {
       console.error('❌ Error fetching settings:', error);
-      setError(true);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -103,20 +98,6 @@ const Footer = () => {
     { label: 'Privacy Policy', path: '/privacy' },
     { label: 'Cookies Policy', path: '/cookies' },
   ];
-
-  if (loading) {
-    return (
-      <footer className="bg-[#0A0A0F] border-t border-[#00D4FF]/10">
-        <div className="px-6 py-16 flex flex-col justify-center items-center gap-4">
-          <div className="relative">
-            <div className="w-12 h-12 border-4 border-[#00D4FF]/20 rounded-full"></div>
-            <div className="absolute inset-0 w-12 h-12 border-4 border-[#00D4FF] border-t-transparent rounded-full animate-spin"></div>
-          </div>
-          <span className="text-gray-400 text-sm">Loading...</span>
-        </div>
-      </footer>
-    );
-  }
 
   return (
     <>

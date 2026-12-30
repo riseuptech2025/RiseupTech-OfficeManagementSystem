@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes, FaChevronDown, FaRocket } from 'react-icons/fa';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo.webp';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
